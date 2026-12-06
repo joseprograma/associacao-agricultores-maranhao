@@ -214,7 +214,7 @@ button { font: inherit; cursor: pointer; }
 .stat { position: relative; display: grid; place-items: center; text-align: center; padding: 20px 8px; }
 .ring { width: 132px; height: 132px; transform: rotate(-90deg); }
 .ring circle { fill: none; stroke: var(--mist); stroke-width: 8; }
-.ring .ring__fill { stroke: url(#none); stroke: var(--leaf); stroke-linecap: round; stroke-dasharray: 327; stroke-dashoffset: 327; transition: stroke-dashoffset 1.8s var(--ease) .2s; }
+.ring .ring__fill { stroke: var(--leaf); stroke-linecap: round; stroke-dasharray: 327; stroke-dashoffset: 327; transition: stroke-dashoffset 1.8s var(--ease) .2s; }
 .stat.is-in .ring__fill { stroke-dashoffset: calc(327 - 327 * var(--p) / 100); }
 .stat:nth-child(even) .ring__fill { stroke: var(--sun); }
 .stat strong { position: absolute; top: 20px; height: 132px; display: grid; place-items: center; font-family: var(--serif); font-size: 2.4rem; color: var(--forest); }

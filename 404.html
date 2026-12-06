@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Associação dos Agricultores do Estado do Maranhão</title>
+  <script>
+    // Endereço não encontrado: leva para a primeira página do site.
+    // No GitHub Pages o site fica em /associacao-agricultores-maranhao/; na Vercel, na raiz.
+    var base = location.hostname.endsWith("github.io") ? "/associacao-agricultores-maranhao/" : "/";
+    location.replace(base);
+  </script>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0b3320; color: #f6faf1; font: 600 1.05rem/1.5 system-ui, sans-serif; text-align: center; padding: 24px; }
+    a { color: #ffcd38; }
+  </style>
+</head>
+<body>
+  <p>Abrindo o site da Associação dos Agricultores do Estado do Maranhão…<br>
+  <a href="/" id="home">Clique aqui se não abrir sozinho</a></p>
+  <script>document.getElementById("home").href = base;</script>
+</body>
+</html>

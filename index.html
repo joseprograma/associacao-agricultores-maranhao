@@ -22,6 +22,13 @@
   <meta property="og:url" content="https://associacao-agricultores-maranhao.vercel.app/">
   <link rel="canonical" href="https://associacao-agricultores-maranhao.vercel.app/">
 
+  <script>
+    /* O site sempre abre no início, mesmo com link do tipo #contato ou ao recarregar */
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    addEventListener("load", function () { scrollTo(0, 0); });
+    addEventListener("pageshow", function (e) { if (e.persisted) scrollTo(0, 0); });
+  </script>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/icon-32.png">
   <link rel="apple-touch-icon" href="assets/img/icon-180.png">
   <link rel="manifest" href="site.webmanifest">

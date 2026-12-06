@@ -84,10 +84,8 @@
   };
   $$('a[href="#doar"]').forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
-    history.replaceState(null, "", "#doar");
     setTimeout(() => goBank(true), 0); // depois do menu mobile fechar
   }));
-  if (location.hash === "#doar") addEventListener("load", () => setTimeout(() => goBank(false), 60));
 
   /* ---------- Menu mobile ---------- */
   const toggle = $(".nav-toggle");
