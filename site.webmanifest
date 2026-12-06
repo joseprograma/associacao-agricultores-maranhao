@@ -1,0 +1,12 @@
+{
+  "name": "Associação dos Agricultores do Estado do Maranhão",
+  "short_name": "Agricultores MA",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6faf1",
+  "theme_color": "#0b3320",
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
