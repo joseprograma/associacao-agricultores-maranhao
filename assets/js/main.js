@@ -43,6 +43,52 @@
     history.replaceState(null, "", location.pathname + location.search);
   }));
 
+  /* ---------- Apoie: vai direto aos dados da conta ---------- */
+  const bank = $("#doar");
+  // As fotos carregam durante a rolagem e empurram o cartão para baixo:
+  // recalcula o destino enquanto a página cresce, até ela estabilizar.
+  const bankTop = () => {
+    const head = $("#topo").offsetHeight;
+    const dock = $(".dock");
+    const foot = dock && getComputedStyle(dock).display !== "none" ? dock.offsetHeight : 0;
+    const room = innerHeight - head - foot;
+    const r = bank.getBoundingClientRect();
+    const gap = r.height < room ? (room - r.height) / 2 : 12;
+    return Math.max(0, r.top + scrollY - head - gap);
+  };
+  let stopFollow = () => {};
+  const goBank = smooth => {
+    if (!bank) return;
+    stopFollow();
+    bank.classList.add("is-in");
+    const behavior = smooth && !reduce ? "smooth" : "auto";
+    const go = () => scrollTo({ top: bankTop(), behavior });
+    go();
+    const ro = new ResizeObserver(go);
+    ro.observe(document.body);
+    let timer;
+    const userMoved = () => stopFollow();
+    stopFollow = () => {
+      ro.disconnect(); clearTimeout(timer);
+      removeEventListener("wheel", userMoved); removeEventListener("touchstart", userMoved); removeEventListener("keydown", userMoved);
+      stopFollow = () => {};
+    };
+    addEventListener("wheel", userMoved, { passive: true });
+    addEventListener("touchstart", userMoved, { passive: true });
+    addEventListener("keydown", userMoved);
+    timer = setTimeout(() => { stopFollow(); if (Math.abs(bankTop() - scrollY) > 4) go(); }, 3000);
+    bank.classList.remove("is-flash");
+    void bank.offsetWidth;
+    bank.classList.add("is-flash");
+    bank.focus({ preventScroll: true });
+  };
+  $$('a[href="#doar"]').forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    history.replaceState(null, "", "#doar");
+    setTimeout(() => goBank(true), 0); // depois do menu mobile fechar
+  }));
+  if (location.hash === "#doar") addEventListener("load", () => setTimeout(() => goBank(false), 60));
+
   /* ---------- Menu mobile ---------- */
   const toggle = $(".nav-toggle");
   const nav = $("#menu");
@@ -151,6 +197,8 @@
     "reunioes-ao-ar-livre-02": "Assembleia ao ar livre",
     "reunioes-ao-ar-livre-09": "Assembleia ao ar livre"
   };
+  // tamanho real de cada miniatura: reserva o espaço antes da foto carregar
+  const dims = {"producao-e-entregas-01":[420,560],"producao-e-entregas-02":[420,560],"producao-e-entregas-03":[420,560],"producao-e-entregas-04":[420,560],"producao-e-entregas-05":[420,560],"producao-e-entregas-06":[420,560],"producao-e-entregas-07":[560,420],"producao-e-entregas-08":[560,498],"producao-e-entregas-09":[420,560],"producao-e-entregas-10":[420,560],"producao-e-entregas-11":[420,560],"producao-e-entregas-12":[420,560],"producao-e-entregas-13":[420,560],"producao-e-entregas-14":[420,560],"producao-e-entregas-15":[420,560],"producao-e-entregas-16":[420,560],"producao-e-entregas-17":[420,560],"producao-e-entregas-18":[420,560],"producao-e-entregas-19":[420,560],"producao-e-entregas-20":[420,560],"producao-e-entregas-21":[420,560],"producao-e-entregas-22":[420,560],"producao-e-entregas-23":[420,560],"producao-e-entregas-24":[420,560],"producao-e-entregas-25":[420,560],"producao-e-entregas-26":[560,469],"reunioes-ao-ar-livre-01":[420,560],"reunioes-ao-ar-livre-02":[560,420],"reunioes-ao-ar-livre-03":[420,560],"reunioes-ao-ar-livre-04":[420,560],"reunioes-ao-ar-livre-05":[560,420],"reunioes-ao-ar-livre-06":[420,560],"reunioes-ao-ar-livre-07":[420,560],"reunioes-ao-ar-livre-08":[420,560],"reunioes-ao-ar-livre-09":[560,420],"sede-e-diretoria-01":[560,420],"sede-e-diretoria-02":[420,560],"sede-e-diretoria-03":[420,560]};
   const photos = [];
   const add = (prefix, n, cat) => { for (let i = 1; i <= n; i++) { const id = `${prefix}-${String(i).padStart(2, "0")}`; photos.push({ id, cat, cap: specific[id] || caps[cat] }); } };
   add("producao-e-entregas", 26, "producao");
@@ -167,7 +215,7 @@
     current = list.filter(p => filter === "all" || p.cat === filter);
     grid.innerHTML = current.slice(0, shown).map((p, i) =>
       `<button class="gallery__item" data-i="${i}" data-caption="${p.cap}" style="animation-delay:${(i % 12) * 0.04}s" aria-label="Ampliar: ${p.cap}">
-        <img src="assets/img/thumbs/${p.id}.webp" alt="${p.cap}" loading="lazy">
+        <img src="assets/img/thumbs/${p.id}.webp" alt="${p.cap}" loading="lazy"${dims[p.id] ? ` width="${dims[p.id][0]}" height="${dims[p.id][1]}"` : ""}>
       </button>`).join("");
     more.hidden = shown >= current.length;
   };

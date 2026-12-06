@@ -45,7 +45,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 [hidden] { display: none !important; }
 a { color: var(--forest-3); }
 h1, h2, h3, h4 { font-family: var(--serif); line-height: 1.12; margin: 0 0 .5em; color: var(--forest); letter-spacing: -.01em; }
@@ -401,6 +401,13 @@ button { font: inherit; cursor: pointer; }
 .ways span { font-size: .88rem; color: #4d4100; }
 .bank { background: #fff; border-radius: var(--r-lg); padding: 30px; box-shadow: 0 30px 60px -25px rgba(84,60,0,.55); position: relative; }
 .bank::before { content: ""; position: absolute; top: -14px; right: 28px; width: 56px; height: 28px; background: var(--forest); border-radius: 0 100% 0 100%; }
+.bank:focus { outline: none; }
+.bank.is-flash { animation: bankFlash 1.6s ease 1s 2; }
+@keyframes bankFlash {
+  0%, 100% { box-shadow: 0 30px 60px -25px rgba(84,60,0,.55), 0 0 0 0 rgba(11,51,32,0); }
+  30% { box-shadow: 0 30px 60px -25px rgba(84,60,0,.55), 0 0 0 6px rgba(11,51,32,.85); }
+}
+@media (prefers-reduced-motion: reduce) { .bank.is-flash { animation: none; } }
 .bank dl { margin: 0 0 20px; }
 .bank dl div { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
 .bank dt { color: var(--muted); font-weight: 700; font-size: .92rem; }
