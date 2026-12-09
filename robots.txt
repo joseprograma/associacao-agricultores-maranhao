@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://associacao-agricultores-maranhao.vercel.app/sitemap.xml
+Sitemap: https://www.associacaoagricultoresma.com.br/sitemap.xml
