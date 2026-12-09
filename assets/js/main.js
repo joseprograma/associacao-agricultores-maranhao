@@ -4,7 +4,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const WHATS = "5598991135047";
+  const WHATS = "559884034772";
 
   /* ---------- Anos de história (calculado pela data de fundação) ---------- */
   const founded = new Date(1996, 10, 10);
@@ -258,7 +258,7 @@
   const toast = $("#toast");
   const say = msg => { toast.textContent = msg; toast.classList.add("is-on"); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove("is-on"), 2200); };
   $$("[data-copy]").forEach(b => b.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); say("Copiado!"); }
+    try { await navigator.clipboard.writeText(b.dataset.copy); say(b.dataset.copyMsg || "Copiado!"); }
     catch { say("Não foi possível copiar"); }
   }));
 
