@@ -356,6 +356,7 @@
           <button class="filter" data-filter="producao" aria-pressed="false">Produção e entregas</button>
           <button class="filter" data-filter="reunioes" aria-pressed="false">Assembleias</button>
           <button class="filter" data-filter="sede" aria-pressed="false">Sede e diretoria</button>
+          <button class="filter" data-filter="outros" aria-pressed="false">Outros</button>
         </div>
         <div class="gallery" id="gallery-grid"></div>
         <div class="gallery__more"><button class="btn btn--outline" id="gallery-more">Ver mais fotos</button></div>
@@ -471,6 +472,7 @@
           <p class="kicker kicker--dark grow">Seja parceiro</p>
           <h2 class="grow">Ajude a construir o galpão dos <em>84 associados</em></h2>
           <p class="grow">Empresas, institutos, fundações, parlamentares e pessoas podem apoiar a construção do Galpão Comunitário e Produtivo da Matinha.</p>
+          <p class="grow"><strong>Apoio:</strong> G Mining Ventures — Gurupi Project.</p>
           <ul class="ways grow">
             <li><b>Doação</b><span>Recursos para a obra</span></li>
             <li><b>Patrocínio</b><span>Empresas e institutos</span></li>
@@ -614,7 +616,7 @@
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizar foto" hidden>
     <button class="lightbox__close" aria-label="Fechar">×</button>
     <button class="lightbox__nav lightbox__prev" aria-label="Foto anterior">‹</button>
-    <figure><img alt=""><figcaption></figcaption></figure>
+    <figure><img alt=""><video controls playsinline hidden></video><p class="lightbox__error" hidden>Mídia indisponível no momento.</p><figcaption></figcaption></figure>
     <button class="lightbox__nav lightbox__next" aria-label="Próxima foto">›</button>
   </div>
 

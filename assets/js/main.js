@@ -204,17 +204,42 @@
   add("sede-e-diretoria", 3, "sede");
   // remove fotos quase idênticas (02 repete a 01; sede 03 repete a 02)
   const skip = new Set(["producao-e-entregas-02", "sede-e-diretoria-03"]);
-  const list = photos.filter(p => !skip.has(p.id));
+  let list = photos.filter(p => !skip.has(p.id)).map(p => ({ ...p, type: "image", caption: p.cap, src: `assets/img/galeria/${p.id}.webp`, thumb: `assets/img/thumbs/${p.id}.webp` }));
 
   const grid = $("#gallery-grid"), more = $("#gallery-more");
   if (grid) {
   let filter = "all", shown = 12, current = [];
   const render = () => {
     current = list.filter(p => filter === "all" || p.cat === filter);
-    grid.innerHTML = current.slice(0, shown).map((p, i) =>
-      `<button class="gallery__item" data-i="${i}" data-caption="${p.cap}" style="animation-delay:${(i % 12) * 0.04}s" aria-label="Ampliar: ${p.cap}">
-        <img src="assets/img/thumbs/${p.id}.webp" alt="${p.cap}" loading="lazy"${dims[p.id] ? ` width="${dims[p.id][0]}" height="${dims[p.id][1]}"` : ""}>
-      </button>`).join("");
+    grid.replaceChildren(...current.slice(0, shown).map((p, i) => {
+      const button = document.createElement("button");
+      button.className = "gallery__item";
+      button.dataset.i = i;
+      button.dataset.caption = p.caption;
+      button.style.animationDelay = `${(i % 12) * 0.04}s`;
+      button.setAttribute("aria-label", `Ampliar: ${p.caption || (p.type === "video" ? "vídeo" : "foto")}`);
+      const unavailable = () => {
+        button.querySelector(".gallery__play")?.remove();
+        button.querySelector("img, video")?.remove();
+        const fallback = document.createElement("span"); fallback.className = "gallery__unavailable"; fallback.textContent = "Mídia indisponível";
+        button.append(fallback);
+      };
+      if (p.type === "video") {
+        const video = document.createElement("video"); video.src = p.src; video.preload = "metadata"; video.muted = true; video.playsInline = true;
+        video.addEventListener("error", unavailable, { once: true });
+        button.append(video);
+        const play = document.createElement("span"); play.className = "gallery__play"; play.textContent = "▶"; button.append(play);
+      } else {
+        const img = document.createElement("img"); img.src = p.thumb || p.src; img.alt = p.caption; img.loading = "lazy";
+        img.addEventListener("error", () => {
+          if (img.src !== new URL(p.src, location.href).href) img.src = p.src;
+          else unavailable();
+        });
+        if (dims[p.id]) { img.width = dims[p.id][0]; img.height = dims[p.id][1]; }
+        button.append(img);
+      }
+      return button;
+    }));
     more.hidden = shown >= current.length;
   };
   $$(".filter").forEach(b => b.addEventListener("click", () => {
@@ -226,17 +251,22 @@
   render();
 
   /* ---------- Lightbox ---------- */
-  const lb = $("#lightbox"), lbImg = $("img", lb), lbCap = $("figcaption", lb);
+  const lb = $("#lightbox"), lbImg = $("img", lb), lbVideo = $("video", lb), lbError = $(".lightbox__error", lb), lbCap = $("figcaption", lb);
+  const mediaError = () => { lbImg.hidden = true; lbVideo.hidden = true; lbError.hidden = false; };
+  lbImg.addEventListener("error", mediaError);
+  lbVideo.addEventListener("error", mediaError);
   let idx = 0, lastFocus;
   const show = i => {
     idx = (i + current.length) % current.length;
     const p = current[idx];
-    lbImg.src = `assets/img/galeria/${p.id}.webp`;
-    lbImg.alt = p.cap;
-    lbCap.textContent = `${p.cap} · ${idx + 1}/${current.length}`;
+    lbVideo.pause(); lbVideo.removeAttribute("src"); lbError.hidden = true;
+    lbImg.hidden = p.type === "video"; lbVideo.hidden = p.type !== "video";
+    if (p.type === "video") { lbVideo.src = p.src; lbVideo.load(); }
+    else { lbImg.src = p.src; lbImg.alt = p.caption; }
+    lbCap.textContent = `${p.caption} · ${idx + 1}/${current.length}`;
   };
   const open = i => { lastFocus = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = "hidden"; $(".lightbox__close").focus(); };
-  const close = () => { lb.hidden = true; document.body.style.overflow = ""; lastFocus && lastFocus.focus(); };
+  const close = () => { lb.hidden = true; lbVideo.pause(); document.body.style.overflow = ""; lastFocus && lastFocus.focus(); };
   grid.addEventListener("click", e => { const b = e.target.closest(".gallery__item"); if (b) open(+b.dataset.i); });
   $(".lightbox__close").addEventListener("click", close);
   $(".lightbox__prev").addEventListener("click", () => show(idx - 1));
@@ -251,6 +281,10 @@
   let sx = 0;
   lb.addEventListener("touchstart", e => (sx = e.touches[0].clientX), { passive: true });
   lb.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1)); });
+
+  fetch("/api/gallery", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(items => {
+    if (Array.isArray(items)) { list = items; shown = 12; render(); }
+  }).catch(() => {});
 
   }
 

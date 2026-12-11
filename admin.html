@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Administração | Associação dos Agricultores do Estado do Maranhão</title>
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <script src="assets/js/admin.js" defer></script>
+</head>
+<body>
+  <header class="top"><div><strong>Associação dos Agricultores do Estado do Maranhão</strong><span>Painel de administração</span></div><a href="/" target="_blank" rel="noopener">Ver site ↗</a></header>
+  <main>
+    <section id="login-panel" class="panel login-panel" hidden>
+      <h1>Entrar no painel</h1>
+      <p>Entre com seu usuário e senha de administrador.</p>
+      <form id="login-form"><label for="username">Usuário</label><input id="username" type="text" autocomplete="username" required><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required><button type="submit">Entrar</button></form>
+    </section>
+    <section id="editor" hidden>
+      <div class="heading"><div><h1>Galeria do site</h1><p>Edite as descrições, publique fotos e vídeos e organize a ordem de exibição.</p></div><button id="logout" class="secondary">Sair</button></div>
+      <section class="panel" id="security"><h2>Criar minha senha</h2><p>Escolha a senha que deseja usar para entrar no painel. Após salvar, entre novamente com a nova senha.</p>
+        <form id="password-form" class="password-form">
+          <label>Senha atual <input id="current-password" type="password" autocomplete="current-password" required></label>
+          <label>Nova senha <input id="new-password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required></label>
+          <label>Confirme a nova senha <input id="confirm-password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required></label>
+          <button type="submit">Salvar minha senha</button>
+        </form>
+      </section>
+      <section class="panel"><h2>Adicionar foto ou vídeo</h2><form id="upload-form" class="add-grid">
+        <label>Arquivo <input id="media-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" required></label>
+        <label>Categoria <select id="new-category"><option value="producao">Produção e entregas</option><option value="reunioes">Assembleias</option><option value="sede">Sede e diretoria</option><option value="outros">Outros</option></select></label>
+        <label class="wide">Descrição <textarea id="new-caption" maxlength="500" rows="2" placeholder="Descreva a foto ou o vídeo"></textarea></label>
+        <p class="hint wide">Imagens: até 12 MB. Vídeos MP4 ou WebM: até 80 MB.</p><button type="submit">Enviar e publicar</button>
+      </form></section>
+      <section class="panel"><div class="heading"><div><h2>Fotos e vídeos publicados</h2><p>As mudanças de descrição, categoria, ordem e remoção são publicadas ao clicar em Salvar alterações.</p></div><button id="save" type="button">Salvar alterações</button></div><div id="items" class="items"></div></section>
+    </section>
+    <p id="message" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
