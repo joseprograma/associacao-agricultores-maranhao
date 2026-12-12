@@ -1,6 +1,36 @@
 (() => {
   'use strict';
   const $ = selector => document.querySelector(selector);
+  /* Olho para mostrar/esconder o que está sendo digitado nos campos de senha */
+  const EYE_OPEN = '<svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const EYE_SHUT = '<svg class="eye-shut" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  const setEye = (input, button, show) => {
+    input.type = show ? 'text' : 'password';
+    button.setAttribute('aria-pressed', String(show));
+    button.setAttribute('aria-label', show ? 'Esconder senha' : 'Mostrar senha');
+    button.title = show ? 'Esconder senha' : 'Mostrar senha';
+  };
+  document.querySelectorAll('input[type="password"]').forEach(input => {
+    // campo dentro de <label>: guarda o nome do campo antes de o botão entrar no rótulo
+    const label = input.closest('label');
+    if (label && !input.hasAttribute('aria-label')) input.setAttribute('aria-label', label.textContent.trim());
+    const wrap = document.createElement('span'); wrap.className = 'pass-field';
+    input.parentNode.insertBefore(wrap, input); wrap.appendChild(input);
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'pass-eye'; button.innerHTML = EYE_OPEN + EYE_SHUT;
+    if (input.id) button.setAttribute('aria-controls', input.id);
+    setEye(input, button, false);
+    button.addEventListener('click', event => {
+      event.preventDefault();
+      const end = input.selectionEnd;
+      setEye(input, button, input.type === 'password');
+      input.focus();
+      try { input.setSelectionRange(end, end); } catch {}
+    });
+    wrap.appendChild(button);
+    // ao enviar o formulário, a senha volta a ficar escondida
+    input.form && input.form.addEventListener('submit', () => setEye(input, button, false));
+  });
   let items = [];
   let dirty = false;
   const message = text => { $('#message').textContent = text; clearTimeout(message.timer); message.timer = setTimeout(() => $('#message').textContent = '', 5000); };

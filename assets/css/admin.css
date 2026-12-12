@@ -37,5 +37,13 @@ button.secondary, .item-actions button { background: #e8f0e7; color: #174a2d; }
 .item-actions .remove { color: #a32626; }
 #message { position: sticky; bottom: 14px; width: fit-content; max-width: 100%; margin: 12px auto; padding: 12px 18px; border-radius: 9px; background: #0b3320; color: white; box-shadow: 0 5px 18px #0003; }
 #message:empty { display: none; }
+.pass-field { position: relative; display: block; }
+.pass-field input { padding-right: 52px; }
+button.pass-eye { position: absolute; top: 50%; right: 4px; transform: translateY(-50%); width: 42px; height: 38px; padding: 0; display: grid; place-items: center; border-radius: 8px; background: transparent; color: #466256; }
+button.pass-eye:hover { background: #e8f0e7; color: #0b3320; }
+button.pass-eye:focus-visible { outline: 2px solid #4d9d6f; outline-offset: -2px; }
+.pass-eye svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pass-eye .eye-shut, .pass-eye[aria-pressed="true"] .eye-open { display: none; }
+.pass-eye[aria-pressed="true"] .eye-shut { display: block; }
 [hidden] { display: none !important; }
 @media (max-width: 650px) { .heading { flex-direction: column; } .add-grid, .item-fields, .password-form { grid-template-columns: 1fr; } .item-fields .caption { grid-column: auto; } .item { grid-template-columns: 80px 1fr; gap: 10px; } .item img, .item video { width: 80px; height: 80px; } .panel { padding: 18px; } }
