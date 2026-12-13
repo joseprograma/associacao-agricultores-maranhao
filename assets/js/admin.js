@@ -84,14 +84,19 @@
         button.addEventListener('click', () => { [items[index], items[index + step]] = [items[index + step], items[index]]; dirty = true; render(); }); actions.append(button);
       });
       const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'remove'; remove.textContent = 'Remover';
-      remove.addEventListener('click', () => { if (confirm('Remover este item da galeria?')) { items.splice(index, 1); dirty = true; render(); } }); actions.append(remove);
+      // remover já tira do site na hora (sem precisar de Salvar alterações); se falhar, o item volta para a lista
+      remove.addEventListener('click', async () => {
+        if (!confirm('Remover este item do site?')) return;
+        const [removed] = items.splice(index, 1); render();
+        if (!await save('Item removido do site.')) { items.splice(index, 0, removed); dirty = true; render(); }
+      }); actions.append(remove);
       fields.append(captionLabel, categoryLabel, actions); card.append(fields); container.append(card);
     });
   }
-  async function save() {
+  async function save(done = 'Alterações publicadas no site.') {
     const button = $('#save'); button.disabled = true;
-    try { await request('/api/gallery', { method: 'PUT', ...json(items) }); dirty = false; message('Alterações publicadas no site.'); }
-    catch (err) { message(err.message); }
+    try { await request('/api/gallery', { method: 'PUT', ...json(items) }); dirty = false; message(done); return true; }
+    catch (err) { message(err.message); return false; }
     finally { button.disabled = false; }
   }
   $('#login-form').addEventListener('submit', async event => {
@@ -100,7 +105,7 @@
     catch (err) { message(err.message); }
   });
   $('#logout').addEventListener('click', async () => { await request('/api/logout', { method: 'POST' }); view(false); items = []; });
-  $('#save').addEventListener('click', save);
+  $('#save').addEventListener('click', () => save());
   $('#upload-form').addEventListener('submit', async event => {
     event.preventDefault();
     const file = $('#media-file').files[0]; if (!file) return;
