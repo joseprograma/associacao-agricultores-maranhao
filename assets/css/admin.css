@@ -23,8 +23,6 @@ button.secondary, .item-actions button { background: #e8f0e7; color: #174a2d; }
 .heading { display: flex; align-items: start; justify-content: space-between; gap: 20px; }
 .heading > button { flex: none; }
 .add-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.password-form { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: end; }
-.password-form button { grid-column: 1 / -1; justify-self: start; }
 .wide { grid-column: 1 / -1; }
 .hint { font-size: .9rem; margin-bottom: 0; }
 .items { display: grid; gap: 13px; }
@@ -46,4 +44,4 @@ button.pass-eye:focus-visible { outline: 2px solid #4d9d6f; outline-offset: -2px
 .pass-eye .eye-shut, .pass-eye[aria-pressed="true"] .eye-open { display: none; }
 .pass-eye[aria-pressed="true"] .eye-shut { display: block; }
 [hidden] { display: none !important; }
-@media (max-width: 650px) { .heading { flex-direction: column; } .add-grid, .item-fields, .password-form { grid-template-columns: 1fr; } .item-fields .caption { grid-column: auto; } .item { grid-template-columns: 80px 1fr; gap: 10px; } .item img, .item video { width: 80px; height: 80px; } .panel { padding: 18px; } }
+@media (max-width: 650px) { .heading { flex-direction: column; } .add-grid, .item-fields { grid-template-columns: 1fr; } .item-fields .caption { grid-column: auto; } .item { grid-template-columns: 80px 1fr; gap: 10px; } .item img, .item video { width: 80px; height: 80px; } .panel { padding: 18px; } }

@@ -12,7 +12,7 @@ O projeto usa duas lojas Vercel Blob conectadas ao mesmo projeto:
 2. Crie uma loja **Private** para a galeria e a senha. Conecte-a ao projeto com o prefixo `PRIVATE`, que cria a variável `PRIVATE_READ_WRITE_TOKEN`.
 3. No computador, execute `npm.cmd run vercel:env` após configurar a senha inicial. Copie `ADMIN_SALT`, `ADMIN_HASH` e `ADMIN_SESSION_SECRET` exibidos para **Settings → Environment Variables** na Vercel. Use os ambientes Production e Preview conforme necessário. Nunca publique esses valores no Git.
 4. Faça uma nova implantação. O build gera somente os arquivos públicos na pasta `public/`; as rotas `/api/*` são Vercel Functions.
-5. Abra `https://SEU-DOMINIO/admin` e entre com o usuário `admin` e a senha configurada. Se quiser trocá-la, use **Criar minha senha**. A nova senha fica na loja Private e continua válida após novas implantações.
+5. Abra `https://SEU-DOMINIO/admin` e entre com o usuário `admin` e a senha configurada. A senha em uso fica no arquivo `admin/site-state.json` da loja Private (campos `salt` e `hash`, calculados com scrypt). Para trocá-la, gere um novo `salt`/`hash` e substitua esse arquivo pelo painel da Vercel, sem alterar a galeria.
 
 Sem as duas lojas Blob e as variáveis, o painel retorna erro de configuração e o site exibe as fotos originais. Alterações em produção ficam na loja Private; arquivos enviados ficam na loja Public.
 
@@ -20,7 +20,7 @@ Sem as duas lojas Blob e as variáveis, o painel retorna erro de configuração 
 
 1. No terminal do VS Code, execute `node server.js setup` uma única vez. Guarde a senha exibida. O arquivo `.env` contém apenas o hash e não deve ser publicado.
 2. Execute `node server.js` (ou `npm.cmd start` no PowerShell do Windows).
-3. Abra `http://127.0.0.1:3000/admin` e entre com o usuário `admin` e a senha configurada. Na seção **Criar minha senha**, você pode trocá-la. Depois, entre novamente com a nova senha.
+3. Abra `http://127.0.0.1:3000/admin` e entre com o usuário `admin` e a senha configurada.
 4. Adicione fotos JPG, PNG, WebP ou GIF de até 12 MB, ou vídeos MP4/WebM de até 80 MB. Escolha a categoria e preencha a descrição.
    O painel confere se a mídia abre antes do envio. As miniaturas se ajustam ao mesmo tamanho na galeria; ao abrir, o arquivo aparece inteiro e se adapta à tela.
 5. Para editar legendas, categorias, ordem ou remover itens, clique em **Salvar alterações**.

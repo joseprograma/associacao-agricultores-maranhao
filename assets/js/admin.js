@@ -100,19 +100,6 @@
     catch (err) { message(err.message); }
   });
   $('#logout').addEventListener('click', async () => { await request('/api/logout', { method: 'POST' }); view(false); items = []; });
-  $('#password-form').addEventListener('submit', async event => {
-    event.preventDefault();
-    const current = $('#current-password').value;
-    const next = $('#new-password').value;
-    if (next !== $('#confirm-password').value) { message('A confirmação não corresponde à nova senha.'); return; }
-    const button = $('#password-form button[type=submit]'); button.disabled = true;
-    try {
-      await request('/api/password', { method: 'PUT', ...json({ current, next }) });
-      $('#password-form').reset(); items = []; dirty = false; view(false);
-      message('Sua senha foi criada. Entre novamente com a nova senha.');
-    } catch (err) { message(err.message); }
-    finally { button.disabled = false; }
-  });
   $('#save').addEventListener('click', save);
   $('#upload-form').addEventListener('submit', async event => {
     event.preventDefault();
